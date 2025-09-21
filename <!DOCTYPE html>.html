@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piattaforma di Studio AI</title>
+    
+    <!-- Tailwind CSS per uno stile moderno e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts per una tipografia pulita -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icone per i pulsanti -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Stile base e font personalizzato */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0a18; /* Sfondo scuro-violaceo per un look tech */
+            color: #d1d5db; /* Testo grigio chiaro per leggibilità */
+            background-image: radial-gradient(#1e1b3a 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* Stile per i link di navigazione attivi (ora per le card) */
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.5);
+            border-color: #3b82f6;
+        }
+        /* Stile per il fallback dei video di YouTube */
+        .video-fallback {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .video-fallback .overlay {
+            background-color: rgba(0,0,0,0.6);
+            transition: background-color 0.3s ease;
+        }
+        .video-fallback:hover .overlay {
+            background-color: rgba(0,0,0,0.4);
+        }
+        .video-fallback:hover .play-icon {
+            transform: scale(1.1);
+        }
+        /* Animazioni fluide */
+        .content-section, .home-section {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        .hidden-section {
+            opacity: 0;
+            transform: scale(0.98);
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- SEZIONE DI LOGIN -->
+    <div id="login-section" class="min-h-screen flex items-center justify-center p-4 bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/0c0a18/1e1b3a?text=AI+Study+Platform');">
+        <div class="w-full max-w-md bg-gray-900/70 backdrop-blur-xl border border-gray-700 rounded-2xl p-8 shadow-2xl shadow-blue-500/20 text-center">
+            <h1 class="text-3xl font-bold text-white mb-2">Piattaforma di Studio AI</h1>
+            <p class="text-gray-400 mb-6">Inserisci la password per accedere ai contenuti del corso.</p>
+            <form id="login-form">
+                <input type="password" id="password-input" placeholder="Password di accesso" class="w-full bg-gray-800 border border-gray-600 text-white rounded-lg px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">Entra</button>
+            </form>
+            <p id="error-message" class="text-red-500 mt-4 hidden">Password errata. Riprova.</p>
+        </div>
+    </div>
+
+    <!-- CONTENUTO PRINCIPALE DEL CORSO -->
+    <div id="main-content" class="hidden">
+        <header class="bg-gray-900/70 backdrop-blur-sm border-b border-gray-700 p-4 shadow-lg sticky top-0 z-10">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-white cursor-pointer" onclick="showHome()">Corso Pratico di AI</h1>
+            </div>
+        </header>
+
+        <main class="container mx-auto p-4 md:p-8">
+            <!-- SEZIONE HOME CON I MODULI -->
+            <section id="home-section" class="home-section">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-white">Moduli del Corso</h2>
+                    <p class="text-gray-400 mt-2">Seleziona un modulo per iniziare il tuo percorso di apprendimento.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Modulo 1 -->
+                    <div onclick="showSection('ai-scelta')" class="module-card cursor-pointer bg-gray-800/50 border border-gray-700 rounded-xl p-6 transition-all duration-300">
+                        <span class="text-blue-400 text-xs font-bold">MODULO 1</span>
+                        <h3 class="text-2xl font-bold text-white mt-2">Quale AI scegliere</h3>
+                        <p class="text-gray-400 mt-2 text-sm">Analisi e differenze tra i principali modelli di IA.</p>
+                    </div>
+                    <!-- Modulo 2 -->
+                    <div onclick="showSection('tecniche-prompt')" class="module-card cursor-pointer bg-gray-800/50 border border-gray-700 rounded-xl p-6 transition-all duration-300">
+                        <span class="text-blue-400 text-xs font-bold">MODULO 2</span>
+                        <h3 class="text-2xl font-bold text-white mt-2">Tecniche di Prompt</h3>
+                        <p class="text-gray-400 mt-2 text-sm">Impara a comunicare efficacemente con l'intelligenza artificiale.</p>
+                    </div>
+                    <!-- Modulo 3 -->
+                    <div onclick="showSection('generazione-media')" class="module-card cursor-pointer bg-gray-800/50 border border-gray-700 rounded-xl p-6 transition-all duration-300">
+                        <span class="text-blue-400 text-xs font-bold">MODULO 3</span>
+                        <h3 class="text-2xl font-bold text-white mt-2">Generazione Immagini & Audio</h3>
+                        <p class="text-gray-400 mt-2 text-sm">Crea contenuti visivi e sonori con gli strumenti AI più potenti.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEZIONE MODULO 1: QUALE AI SCEGLIERE -->
+            <section id="ai-scelta" class="content-section hidden-section">
+                <button onclick="showHome()" class="mb-6 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition">&larr; Torna alla Home</button>
+                <h2 class="text-4xl font-extrabold text-white mb-6 border-l-4 border-blue-500 pl-4">Modulo 1: Quale AI scegliere</h2>
+                
+                <h3 class="text-2xl font-bold text-white mb-4 mt-8">Video Lezioni</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Video 1: Link diretto a YouTube -->
+                    <a href="https://www.youtube.com/watch?v=qvPmgUBLI6M" target="_blank" class="w-full aspect-video rounded-lg video-fallback flex items-center justify-center" style="background-image: url('https://img.youtube.com/vi/qvPmgUBLI6M/hqdefault.jpg');">
+                        <div class="overlay absolute inset-0 rounded-lg"></div>
+                        <div class="play-icon relative text-white text-5xl transition-transform duration-300 text-center">
+                            <i class="fas fa-play-circle"></i>
+                            <p class="text-sm font-bold mt-2">Guarda su YouTube</p>
+                        </div>
+                    </a>
+
+                    <!-- Video 2: Link diretto a YouTube -->
+                    <a href="https://www.youtube.com/watch?v=0DL3sjnvA1o" target="_blank" class="w-full aspect-video rounded-lg video-fallback flex items-center justify-center" style="background-image: url('https://img.youtube.com/vi/0DL3sjnvA1o/hqdefault.jpg');">
+                        <div class="overlay absolute inset-0 rounded-lg"></div>
+                        <div class="play-icon relative text-white text-5xl transition-transform duration-300 text-center">
+                            <i class="fas fa-play-circle"></i>
+                            <p class="text-sm font-bold mt-2">Guarda su YouTube</p>
+                        </div>
+                    </a>
+                    
+                    <!-- Video 3: Link diretto a YouTube -->
+                     <a href="https://www.youtube.com/watch?v=jfK9Aa1KdKc" target="_blank" class="w-full aspect-video rounded-lg video-fallback flex items-center justify-center" style="background-image: url('https://img.youtube.com/vi/jfK9Aa1KdKc/hqdefault.jpg');">
+                        <div class="overlay absolute inset-0 rounded-lg"></div>
+                        <div class="play-icon relative text-white text-5xl transition-transform duration-300 text-center">
+                            <i class="fas fa-play-circle"></i>
+                            <p class="text-sm font-bold mt-2">Guarda su YouTube</p>
+                        </div>
+                    </a>
+                    
+                    <!-- Video 4: Link diretto a YouTube (quello nuovo) -->
+                     <a href="https://www.youtube.com/watch?v=ZYgh2uad43A" target="_blank" class="w-full aspect-video rounded-lg video-fallback flex items-center justify-center" style="background-image: url('https://img.youtube.com/vi/ZYgh2uad43A/hqdefault.jpg');">
+                        <div class="overlay absolute inset-0 rounded-lg"></div>
+                        <div class="play-icon relative text-white text-5xl transition-transform duration-300 text-center">
+                            <i class="fas fa-play-circle"></i>
+                            <p class="text-sm font-bold mt-2">Guarda su YouTube</p>
+                        </div>
+                    </a>
+                </div>
+
+                <h3 class="text-2xl font-bold text-white mb-4 mt-8">Materiali da Scaricare</h3>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://drive.google.com/file/d/1oFoneUJ3OSk7qTnjTefuD_a_rTyIQ-Mp/view?usp=sharing" target="_blank" class="flex items-center justify-center w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">Scarica le Slide (.pdf)</a>
+                    <a href="https://docs.google.com/document/d/1XGfd36obugtc_IEBNf-uq9-5V3XPUuNWAwaEY0Vw8xI/edit?usp=sharing" target="_blank" class="flex items-center justify-center w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">Apri il Documento</a>
+                </div>
+
+                <!-- Sezione Commenti Modulo 1 -->
+                <div class="mt-12" data-module="ai-scelta">
+                    <h3 class="text-2xl font-bold text-white mb-4">Commenti</h3>
+                    <div class="bg-gray-800/50 p-6 rounded-lg">
+                        <div class="comment-list mb-6 max-h-60 overflow-y-auto"></div>
+                        <div class="comment-form flex flex-col sm:flex-row gap-4">
+                            <input type="text" class="name-input flex-grow bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Il tuo nome">
+                            <input type="text" class="comment-input flex-grow-[3] bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Scrivi un commento...">
+                            <button class="submit-comment bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">Invia</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEZIONE MODULO 2: TECNICHE DI PROMPT -->
+            <section id="tecniche-prompt" class="content-section hidden-section">
+                <button onclick="showHome()" class="mb-6 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition">&larr; Torna alla Home</button>
+                <h2 class="text-4xl font-extrabold text-white mb-6 border-l-4 border-blue-500 pl-4">Modulo 2: Tecniche di Prompt</h2>
+                <h3 class="text-2xl font-bold text-white mb-4 mt-8">Materiali da Scaricare</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     <a href="https://docs.google.com/document/d/1C3miJj-A8c9BQ_bpscCZ_lc90AIMKXCPmTifTw4GLM0/edit?usp=sharing" target="_blank" class="flex items-center justify-center w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">DOC: Tecniche di Prompt</a>
+                     <a href="https://drive.google.com/file/d/1aHR-jLWHPiSYIhgmfU6IUM1loqLObbPX/view?usp=sharing" target="_blank" class="flex items-center justify-center w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">SLIDE: Tecniche di Prompt (.pdf)</a>
+                     <a href="https://docs.google.com/document/d/1kesOBP8yU5kahqgW-qb6rvDm2-gX2fCf_k-W_OCFJrg/edit?usp=sharing" target="_blank" class="flex items-center justify-center w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">SLIDE: Evitare Allucinazioni</a>
+                     <a href="https://docs.google.com/document/d/16jjAMSlE8qe4mko41aFSEgVagh-6OaZ79nXbVAxxUJA/edit?usp=sharing" target="_blank" class="flex items-center justify-center w-full bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">TEMPLATE: Prompt Utili</a>
+                </div>
+                
+                 <!-- Sezione Commenti Modulo 2 -->
+                <div class="mt-12" data-module="tecniche-prompt">
+                    <h3 class="text-2xl font-bold text-white mb-4">Commenti</h3>
+                    <div class="bg-gray-800/50 p-6 rounded-lg">
+                        <div class="comment-list mb-6 max-h-60 overflow-y-auto"></div>
+                        <div class="comment-form flex flex-col sm:flex-row gap-4">
+                            <input type="text" class="name-input flex-grow bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Il tuo nome">
+                            <input type="text" class="comment-input flex-grow-[3] bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Scrivi un commento...">
+                            <button class="submit-comment bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">Invia</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- SEZIONE MODULO 3: GENERAZIONE IMMAGINI VIDEO E AUDIO -->
+            <section id="generazione-media" class="content-section hidden-section">
+                <button onclick="showHome()" class="mb-6 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition">&larr; Torna alla Home</button>
+                <h2 class="text-4xl font-extrabold text-white mb-6 border-l-4 border-blue-500 pl-4">Modulo 3: Generazione Immagini, Video e Audio</h2>
+                 <h3 class="text-2xl font-bold text-white mb-4 mt-8">Materiali da Scaricare</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     <a href="https://drive.google.com/file/d/1p7ibpUn74lmKfhazEA9_uPBdNU6r_GFi/view?usp=sharing" target="_blank" class="flex items-center justify-center w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">SLIDE 1: Generazione Media</a>
+                     <div class="flex items-center justify-center w-full bg-gray-700 text-white font-bold py-3 px-4 rounded-lg cursor-not-allowed opacity-50">SLIDE 2 (In Arrivo)</div>
+                     <div class="flex items-center justify-center w-full bg-gray-700 text-white font-bold py-3 px-4 rounded-lg cursor-not-allowed opacity-50">DOC (In Arrivo)</div>
+                </div>
+
+                 <!-- Sezione Commenti Modulo 3 -->
+                <div class="mt-12" data-module="generazione-media">
+                    <h3 class="text-2xl font-bold text-white mb-4">Commenti</h3>
+                    <div class="bg-gray-800/50 p-6 rounded-lg">
+                        <div class="comment-list mb-6 max-h-60 overflow-y-auto"></div>
+                        <div class="comment-form flex flex-col sm:flex-row gap-4">
+                            <input type="text" class="name-input flex-grow bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Il tuo nome">
+                            <input type="text" class="comment-input flex-grow-[3] bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Scrivi un commento...">
+                            <button class="submit-comment bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">Invia</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- LOGICA DI ACCESSO ---
+        const loginForm = document.getElementById('login-form');
+        const passwordInput = document.getElementById('password-input');
+        const errorMessage = document.getElementById('error-message');
+        const loginSection = document.getElementById('login-section');
+        const mainContent = document.getElementById('main-content');
+        const CORRECT_PASSWORD = 'pomaliberatutti';
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            if (passwordInput.value === CORRECT_PASSWORD) {
+                loginSection.style.display = 'none';
+                mainContent.classList.remove('hidden');
+            } else {
+                errorMessage.classList.remove('hidden');
+                passwordInput.value = '';
+            }
+        });
+
+        // --- LOGICA DI NAVIGAZIONE ---
+        const homeSection = document.getElementById('home-section');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        function showHome() {
+            contentSections.forEach(section => {
+                section.classList.add('hidden-section');
+            });
+            homeSection.classList.remove('hidden-section');
+        }
+
+        function showSection(sectionId) {
+            homeSection.classList.add('hidden-section');
+            contentSections.forEach(section => {
+                section.classList.add('hidden-section');
+            });
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.remove('hidden-section');
+            }
+        }
+
+        // --- LOGICA COMMENTI ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const commentSections = document.querySelectorAll('[data-module]');
+            
+            commentSections.forEach(section => {
+                const module = section.dataset.module;
+                const commentList = section.querySelector('.comment-list');
+                const nameInput = section.querySelector('.name-input');
+                const commentInput = section.querySelector('.comment-input');
+                const submitButton = section.querySelector('.submit-comment');
+
+                submitButton.addEventListener('click', () => {
+                    const name = nameInput.value.trim();
+                    const text = commentInput.value.trim();
+
+                    if (name && text) {
+                        const commentElement = document.createElement('div');
+                        commentElement.classList.add('border-b', 'border-gray-700', 'pb-2', 'mb-2');
+                        commentElement.innerHTML = `<p class="font-bold text-white">${name}</p><p class="text-gray-300">${text}</p>`;
+                        commentList.appendChild(commentElement);
+                        
+                        // Pulisci i campi
+                        nameInput.value = '';
+                        commentInput.value = '';
+                        commentList.scrollTop = commentList.scrollHeight; // Scrolla fino al nuovo commento
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
